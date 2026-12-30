@@ -15,6 +15,7 @@ func TestInFahrenheit(t *testing.T) {
 	}{
 		{"valore normale", "/fahrenheit?celsius=20", http.StatusOK, `{"celsius":20,"fahrenheit":68}`},
 		{"valore negativo", "/fahrenheit?celsius=-40", http.StatusOK, `{"celsius":-40,"fahrenheit":-40}`},
+		{"arrotonda a zero senza segno meno", "/fahrenheit?celsius=-17.7778", http.StatusOK, `{"celsius":-17.7778,"fahrenheit":0}`},
 		{"arrotonda a due decimali", "/fahrenheit?celsius=36.666", http.StatusOK, `{"celsius":36.666,"fahrenheit":98}`},
 		{"zero assoluto", "/fahrenheit?celsius=-273.15", http.StatusOK, `{"celsius":-273.15,"fahrenheit":-459.67}`},
 		{"sotto lo zero assoluto", "/fahrenheit?celsius=-273.16", http.StatusBadRequest, `{"errore":"celsius non può essere sotto lo zero assoluto (-273.15)"}`},
