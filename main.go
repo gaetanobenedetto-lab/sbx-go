@@ -50,7 +50,13 @@ func inFahrenheit(w http.ResponseWriter, r *http.Request) {
 
 // arrotonda tiene due decimali.
 func arrotonda(valore float64) float64 {
-	return math.Round(valore*100) / 100
+	arrotondato := math.Round(valore*100) / 100
+	// math.Round restituisce -0 per i valori piccoli e negativi (per esempio -0.004):
+	// senza questo controllo la risposta JSON conterrebbe "fahrenheit":-0.
+	if arrotondato == 0 {
+		return 0
+	}
+	return arrotondato
 }
 
 func rispondi(w http.ResponseWriter, stato int, corpo any) {
